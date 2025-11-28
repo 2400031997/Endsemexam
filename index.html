@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Profile Picture Preview</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 40px;
+        background: #f5f5f5;
+    }
+    .container {
+        width: 320px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    #preview {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: #ddd;
+        display: block;
+        margin: 10px auto;
+        object-fit: cover;
+    }
+    input {
+        margin-top: 10px;
+        width: 100%;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h3>Upload Profile Picture</h3>
+    <img id="preview" src="" alt="Preview Image">
+    <input type="file" id="imageInput" accept="image/*">
+</div>
+
+<script>
+    const imageInput = document.getElementById("imageInput");
+    const preview = document.getElementById("preview");
+
+    imageInput.addEventListener("change", function (event) {
+        const file = event.target.files[0];
+
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+        }
+    });
+</script>
+
+</body>
+</html>
